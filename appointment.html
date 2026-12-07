@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book | Gandhi Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="appointment">
+  <div class="page">
+    <div class="app">
+      <header class="app-header">
+        <button class="menu-btn" type="button">☰</button>
+        <a class="brand" href="index.html"><span class="mark"></span>GANDHI</a>
+        <nav class="links">
+          <a href="index.html" data-page="home">Home</a>
+          <a href="about.html" data-page="about">About</a>
+          <a href="doctors.html" data-page="doctors">Doctors</a>
+          <a href="offers.html" data-page="offers">Offers</a>
+          <a href="locations.html" data-page="locations">Locations</a>
+          <a href="reviews.html" data-page="reviews">Reviews</a>
+          <a href="contact.html" data-page="contact">Contact</a>
+        </nav>
+        <div class="header-end">
+          <form class="search" action="contact.html"><input name="q" placeholder="Search clinic..." /></form>
+          <a class="btn-pink" href="appointment.html">Book now</a>
+        </div>
+      </header>
+      <div class="app-body split">
+        <form class="panel form" id="booking-form">
+          <p class="kicker">Membership of the waiting list</p>
+          <h1>Book a visit</h1>
+          <div class="form-grid">
+            <label>Full name<input name="name" required placeholder="Patient name" /></label>
+            <label>Mobile<input name="phone" required type="tel" placeholder="10-digit number" /></label>
+          </div>
+          <label>Email (optional)<input name="email" type="email" /></label>
+          <div class="form-grid">
+            <label>Doctor
+              <select name="doctor" required>
+                <option value="">Select doctor</option>
+                <option>Dr. Hitesh P. Gandhi</option>
+                <option>Dr. Mona Gandhi</option>
+              </select>
+            </label>
+            <label>Clinic
+              <select name="clinic" required>
+                <option value="">Select clinic</option>
+                <option>Manmandir CHSL, D.N. Nagar</option>
+                <option>Dhanashree Heights, Azad Nagar</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Date<input name="date" id="date" type="date" required /></label>
+            <label>Time slot
+              <select name="slot" id="slot" required>
+                <option value="">Select time</option>
+              </select>
+            </label>
+          </div>
+          <label>Reason<textarea name="reason" placeholder="Fever, lab test, skin & hair, home visit…"></textarea></label>
+          <button class="btn-black" type="submit">Send request</button>
+          <div class="notice" id="booking-notice"></div>
+        </form>
+        <aside class="panel">
+          <p class="kicker">Prefer a call?</p>
+          <p><strong>Dr. Hitesh</strong><br /><a href="tel:+919869999178">98699 99178</a> · <a href="https://wa.me/919869999178">WhatsApp</a></p>
+          <p><strong>Dr. Mona</strong><br /><a href="tel:+919867510576">98675 10576</a> · <a href="https://wa.me/919867510576">WhatsApp</a></p>
+          <div class="hours-row"><span>Morning</span><span>10–1</span></div>
+          <div class="hours-row"><span>Evening</span><span>6–9</span></div>
+        </aside>
+      </div>
+      <div class="foot"><span>Request is sent on WhatsApp and email. Slot is confirmed when the clinic replies.</span></div>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
