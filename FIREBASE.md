@@ -1,0 +1,61 @@
+# Connect Google Firebase (login, OTP, user database)
+
+The clinic site uses **Google Firebase**:
+
+- **Authentication** — mobile SMS OTP (login + sign up)
+- **Cloud Firestore** — saves each patient (`name`, `phone`, timestamps)
+
+You need a Google account. Phone OTP usually requires the Firebase **Blaze** (pay-as-you-go) plan because SMS is billed by Google. New projects often include a small credit; check current pricing in the console.
+
+## 1. Create the project
+
+1. Go to [https://console.firebase.google.com/](https://console.firebase.google.com/)
+2. **Add project** → name it `gandhi-clinic` (any name is fine)
+3. Google Analytics is optional
+
+## 2. Register the web app
+
+1. Project overview → **Web** (`</>` icon)
+2. App nickname: `Gandhi Clinic`
+3. Copy the `firebaseConfig` object
+4. Paste the values into `js/firebase-config.js` (replace every `PASTE_…` field)
+
+## 3. Enable phone OTP
+
+1. **Build → Authentication → Get started**
+2. **Sign-in method** → **Phone** → Enable → Save
+3. **Settings → Authorized domains**
+   - `vridhigandhi.github.io`
+   - `localhost`
+
+For testing without SMS, Authentication → Sign-in method → Phone → **Phone numbers for testing** (add a number + a fake OTP).
+
+## 4. Create the database
+
+1. **Build → Firestore Database → Create database**
+2. Start in **production** mode
+3. Choose a region close to India (for example `asia-south1`)
+4. **Rules** tab → replace with:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+Publish the rules.
+
+Each signed-in patient is stored as `users/{uid}` with `name`, `phone`, `createdAt`, `lastLoginAt`.
+
+## 5. Publish the config
+
+Commit and push `js/firebase-config.js` so GitHub Pages can use the keys. The web API key is meant to be public; **Firestore rules** protect the data.
+
+Then open https://vridhigandhi.github.io/clinic/login.html
+
+Visitors must log in before they can open the rest of the site.

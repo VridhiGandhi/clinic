@@ -1,11 +1,13 @@
 # Gandhi Clinic website
 
-Static website for Dr. Hitesh P. Gandhi and Dr. Mona Gandhi, Andheri West.
+Live site: https://vridhigandhi.github.io/clinic/
 
-Open `index.html` in a browser, or from this folder run:
+Visitors sign in first with **mobile OTP**. Users are stored in **Google Firebase** (Authentication + Firestore). Follow `FIREBASE.md` to connect your Google project, then paste keys into `js/firebase-config.js`.
+
+Local preview:
 
 ```
 npx --yes serve .
 ```
 
-Then visit the local URL shown (usually http://localhost:3000).
+Then open the URL shown and go to `login.html`.
