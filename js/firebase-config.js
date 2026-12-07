@@ -1,12 +1,11 @@
-/* Paste your Firebase web app keys from the Google Firebase console.
-   Project settings → Your apps → Web app → firebaseConfig */
 window.firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID",
+  apiKey: "AIzaSyDIsIGMpvcMbQD-XYYMvkLXCGhrhHMbQk0",
+  authDomain: "clinic-product.firebaseapp.com",
+  projectId: "clinic-product",
+  storageBucket: "clinic-product.firebasestorage.app",
+  messagingSenderId: "272119466929",
+  appId: "1:272119466929:web:49a2fc9c72adf781a58b90",
+  measurementId: "G-S2B4JBXGZ4",
 };
 
 window.firebaseReady = function () {
