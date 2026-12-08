@@ -2,8 +2,10 @@
 
 The clinic site uses **Google Firebase**:
 
-- **Authentication** — mobile SMS OTP (login + sign up)
+- **Authentication** — mobile number + password (free on Spark; no SMS)
 - **Cloud Firestore** — saves each patient (`name`, `phone`, timestamps)
+
+Enable **Email/Password** under Authentication → Sign-in method. Phone OTP is optional and is billed if you use real SMS.
 
 You need a Google account. Phone OTP usually requires the Firebase **Blaze** (pay-as-you-go) plan because SMS is billed by Google. New projects often include a small credit; check current pricing in the console.
 

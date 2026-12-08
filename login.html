@@ -20,7 +20,7 @@
           <img src="assets/skyline.svg" alt="" />
           <p class="kicker">Since 1996 · Andheri West</p>
           <h1>Sign in to book care with Dr. Hitesh and Dr. Mona Gandhi</h1>
-          <p>Use your mobile number. We send a one-time password by SMS and save your profile in Google Firebase.</p>
+          <p>Use your mobile number and a password. This is free on Firebase Spark — no SMS charges.</p>
         </div>
         <form class="panel login-card" id="auth-form">
           <div class="auth-tabs">
@@ -28,43 +28,30 @@
             <button type="button" class="chip" id="mode-signup">Sign up</button>
           </div>
           <div id="setup-box" class="setup-box" hidden>
-            <strong>Connect Google Firebase</strong>
-            <ol>
-              <li>Open <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a> with your Google account.</li>
-              <li>Create a project (example: <code>gandhi-clinic</code>).</li>
-              <li>Add a <strong>Web</strong> app and copy the config into <code>js/firebase-config.js</code>.</li>
-              <li>Authentication → Sign-in method → enable <strong>Phone</strong>.</li>
-              <li>Build → Firestore Database → create database (start in production mode) and paste the rules from <code>FIREBASE.md</code>.</li>
-              <li>Authentication → Settings → Authorized domains → add <code>vridhigandhi.github.io</code> and <code>localhost</code>.</li>
-            </ol>
+            <strong>Enable Email/Password in Firebase</strong>
+            <p>Authentication → Sign-in method → <strong>Email/Password</strong> → Enable → Save. Authorized domains must include <code>vridhigandhi.github.io</code>.</p>
           </div>
-          <div id="step-phone">
-            <div id="name-field" hidden>
-              <label>Full name
-                <input id="full-name" name="name" placeholder="Patient name" autocomplete="name" />
-              </label>
-            </div>
-            <label>Mobile number
-              <div class="phone-row">
-                <span>+91</span>
-                <input id="phone" name="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel" required />
-              </div>
+          <div id="name-field" hidden>
+            <label>Full name
+              <input id="full-name" name="name" placeholder="Patient name" autocomplete="name" />
             </label>
-            <button class="btn-pink" type="button" id="send-otp">Send OTP to log in</button>
           </div>
-          <div id="step-otp" hidden>
-            <p class="muted">OTP sent to <strong id="phone-preview"></strong></p>
-            <label>6-digit OTP
-              <input id="otp" name="otp" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
-            </label>
-            <button class="btn-black" type="button" id="verify-otp">Verify OTP</button>
-            <div class="btn-row-plain">
-              <button class="btn-ghost" type="button" id="resend-otp">Resend OTP</button>
-              <button class="btn-ghost" type="button" id="back-phone">Change number</button>
+          <label>Mobile number
+            <div class="phone-row">
+              <span>+91</span>
+              <input id="phone" name="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel" required />
             </div>
+          </label>
+          <label>Password
+            <input id="password" name="password" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password" required />
+          </label>
+          <div id="confirm-field" hidden>
+            <label>Confirm password
+              <input id="confirm-password" name="confirm" type="password" minlength="6" placeholder="Type password again" autocomplete="new-password" />
+            </label>
           </div>
+          <button class="btn-pink" type="submit" id="submit-auth">Log in</button>
           <p class="auth-msg" id="auth-message"></p>
-          <div id="recaptcha-container"></div>
         </form>
       </div>
     </div>
