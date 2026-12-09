@@ -36,6 +36,22 @@
               <input id="full-name" name="name" placeholder="Patient name" autocomplete="name" />
             </label>
           </div>
+          <div id="profile-fields" hidden>
+            <div class="form-grid">
+              <label>Age
+                <input id="age" name="age" type="number" min="1" max="120" placeholder="Years" />
+              </label>
+              <label>Gender
+                <select id="gender" name="gender">
+                  <option value="">Select</option>
+                  <option>Female</option>
+                  <option>Male</option>
+                  <option>Other</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </label>
+            </div>
+          </div>
           <label>Mobile number
             <div class="phone-row">
               <span>+91</span>
@@ -43,11 +59,17 @@
             </div>
           </label>
           <label>Password
-            <input id="password" name="password" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password" required />
+            <div class="phone-row">
+              <input id="password" name="password" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password" required />
+              <button class="eye-btn" type="button" data-target="password" aria-label="Show password">👁</button>
+            </div>
           </label>
           <div id="confirm-field" hidden>
             <label>Confirm password
-              <input id="confirm-password" name="confirm" type="password" minlength="6" placeholder="Type password again" autocomplete="new-password" />
+              <div class="phone-row">
+                <input id="confirm-password" name="confirm" type="password" minlength="6" placeholder="Type password again" autocomplete="new-password" />
+                <button class="eye-btn" type="button" data-target="confirm-password" aria-label="Show password">👁</button>
+              </div>
             </label>
           </div>
           <button class="btn-pink" type="submit" id="submit-auth">Log in</button>

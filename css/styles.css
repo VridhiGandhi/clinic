@@ -438,6 +438,14 @@ textarea { min-height: 100px; resize: vertical; }
 }
 .phone-row span { font-weight: 800; color: #5c6374; }
 .phone-row input { border: 0; background: transparent; padding-left: 0; }
+.eye-btn {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 8px 4px;
+  line-height: 1;
+}
 .login-card .btn-pink, .login-card .btn-black { width: 100%; margin-top: 8px; border: 0; cursor: pointer; }
 .btn-row-plain { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .auth-msg { min-height: 1.4em; font-size: 0.86rem; margin: 12px 0 0; }
