@@ -53,6 +53,20 @@ service cloud.firestore {
       allow create: if request.auth != null;
       allow read: if request.auth != null && resource.data.uid == request.auth.uid;
     }
+    match /reviews/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1
+        && request.resource.data.stars <= 5;
+      allow delete: if request.auth != null && (
+        resource.data.uid == request.auth.uid
+        || request.auth.token.email == '919869999178@clinic-product.firebaseapp.com'
+        || request.auth.token.email == '919867510576@clinic-product.firebaseapp.com'
+      );
+      allow update: if false;
+    }
   }
 }
 ```

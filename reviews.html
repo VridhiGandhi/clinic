@@ -23,50 +23,42 @@
           <a class="btn-book" href="appointment.html">Book appointment</a>
         </div>
       </header>
-      <div class="app-body single">
-        <div class="page-intro">
-          <p class="kicker">After your visit</p>
-          <h1>Patient reviews</h1>
-          <p>Reviews are posted on Google, on that doctor’s clinic listing. That is how other patients in Andheri find the right clinic.</p>
-        </div>
-
-        <div class="grid-2">
-          <article class="panel review-card" data-google="https://maps.app.goo.gl/azK8mMuyozDHp8Wc8">
-            <p class="kicker">D.N. Nagar</p>
-            <h2>Dr. Hitesh P. Gandhi</h2>
-            <p>Manmandir, Sitladevi Chawl</p>
-            <p class="slot-note">Tap a star, then post on Google.</p>
-            <div class="stars" role="group" aria-label="Rate Dr. Hitesh">
+      <div class="app-body split">
+        <form class="panel form" id="review-form">
+          <p class="kicker">Your visit</p>
+          <h1>Write a review</h1>
+          <p class="slot-note">It is saved on this website. Google does not let us publish to Maps for you — after save, you can post the same words on Google.</p>
+          <label>Doctor
+            <select name="doctor" id="review-doctor" required>
+              <option value="">Select</option>
+              <option value="Dr. Hitesh P. Gandhi">Dr. Hitesh P. Gandhi</option>
+              <option value="Dr. Mona Gandhi">Dr. Mona Gandhi</option>
+            </select>
+          </label>
+          <div>
+            <p class="slot-note" style="margin-bottom:8px">Stars</p>
+            <input type="hidden" name="stars" id="review-stars" value="" />
+            <div class="stars" id="review-stars-ui">
               <button type="button" data-stars="1" aria-label="1 star">★</button>
               <button type="button" data-stars="2" aria-label="2 stars">★</button>
               <button type="button" data-stars="3" aria-label="3 stars">★</button>
               <button type="button" data-stars="4" aria-label="4 stars">★</button>
               <button type="button" data-stars="5" aria-label="5 stars">★</button>
             </div>
-            <div class="doc-actions">
-              <a class="btn-book js-google-review" target="_blank" rel="noopener" href="https://maps.app.goo.gl/azK8mMuyozDHp8Wc8">Write a Google review</a>
-              <a class="btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q=Dr+Hitesh+Gandhi+clinic+DN+Nagar+Andheri+West">Read reviews</a>
-            </div>
-          </article>
+          </div>
+          <label>Your name<input name="name" id="review-name" required /></label>
+          <label>Review<textarea name="text" id="review-text" required placeholder="How was the visit?"></textarea></label>
+          <button class="btn-book" type="submit">Save review</button>
+          <div class="notice" id="review-notice"></div>
+        </form>
 
-          <article class="panel review-card" data-google="https://www.google.com/maps/search/?api=1&query=Dr+Mona+Gandhi+Dhanashree+Heights+Azad+Nagar+Andheri+West">
-            <p class="kicker">Azad Nagar</p>
-            <h2>Dr. Mona Gandhi</h2>
-            <p>Shop 4, Dhanashree Heights</p>
-            <p class="slot-note">Tap a star, then post on Google.</p>
-            <div class="stars" role="group" aria-label="Rate Dr. Mona">
-              <button type="button" data-stars="1" aria-label="1 star">★</button>
-              <button type="button" data-stars="2" aria-label="2 stars">★</button>
-              <button type="button" data-stars="3" aria-label="3 stars">★</button>
-              <button type="button" data-stars="4" aria-label="4 stars">★</button>
-              <button type="button" data-stars="5" aria-label="5 stars">★</button>
-            </div>
-            <div class="doc-actions">
-              <a class="btn-book btn-book-mona js-google-review" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dr+Mona+Gandhi+Dhanashree+Heights+Azad+Nagar+Andheri+West">Write a Google review</a>
-              <a class="btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q=Dr+Mona+Gandhi+clinic+Azad+Nagar+Andheri+West">Read reviews</a>
-            </div>
-          </article>
-        </div>
+        <aside>
+          <div class="panel">
+            <h2>On this website</h2>
+            <p class="slot-note" id="review-admin-note" hidden>You can delete any review (clinic login).</p>
+            <div id="review-list"></div>
+          </div>
+        </aside>
       </div>
     </div>
   </div>
