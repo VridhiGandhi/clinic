@@ -172,20 +172,29 @@ async function takeSlot(doctor, date, slot) {
   }
 }
 
+function setClinic() {
+  form.clinic.value = CLINIC_FOR_DOCTOR[form.doctor.value] || "";
+}
+
+function fillPatient() {
+  const u = window.gandhiUser;
+  if (!u) return;
+  if (u.name && !form.name.value) form.name.value = u.name;
+  const digits = String(u.phone || "").replace(/\D/g, "").slice(-10);
+  if (digits && !form.phone.value) form.phone.value = digits;
+}
+
 if (form) {
   minDate();
   renderSlots({});
 
   const params = new URLSearchParams(location.search);
   if (params.get("doctor")) form.doctor.value = params.get("doctor");
-  if (params.get("clinic")) form.clinic.value = params.get("clinic");
-  if (form.doctor.value && !form.clinic.value) {
-    form.clinic.value = CLINIC_FOR_DOCTOR[form.doctor.value] || "";
-  }
+  setClinic();
+  fillPatient();
 
   form.doctor.addEventListener("change", () => {
-    const mapped = CLINIC_FOR_DOCTOR[form.doctor.value];
-    if (mapped) form.clinic.value = mapped;
+    setClinic();
     slotHidden.value = "";
     refreshSlots();
   });
@@ -195,7 +204,10 @@ if (form) {
   });
 
   refreshSlots();
-  document.addEventListener("gandhi-auth", () => refreshSlots());
+  document.addEventListener("gandhi-auth", () => {
+    fillPatient();
+    refreshSlots();
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -216,12 +228,11 @@ if (form) {
 
     const contact = doctorContact(data.doctor);
     const message = [
-      "New appointment request — Gandhi Clinic",
+      "Appointment — Gandhi Clinic",
       `Name: ${data.name}`,
       `Phone: ${data.phone}`,
-      `Email: ${data.email || "-"}`,
       `Doctor: ${data.doctor}`,
-      `Clinic: ${data.clinic}`,
+      `Clinic: ${data.clinic || CLINIC_FOR_DOCTOR[data.doctor] || ""}`,
       `Date: ${data.date}`,
       `Time: ${data.slot}`,
       `Reason: ${data.reason || "-"}`,
@@ -244,22 +255,15 @@ if (form) {
       }
     }
 
-    notice.textContent =
-      "Request saved. WhatsApp will open so you can send it to the clinic. You can also call if you prefer.";
+    notice.textContent = "WhatsApp is opening with your request. Send the message to confirm.";
     notice.className = "notice show";
 
-    const wa = `https://wa.me/${contact.phone}?text=${encodeURIComponent(message)}`;
-    window.open(wa, "_blank");
-
-    const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(
-      "Appointment request — Gandhi Clinic"
-    )}&body=${encodeURIComponent(message)}`;
-    setTimeout(() => {
-      window.location.href = mailto;
-    }, 600);
+    window.location.href = `https://wa.me/${contact.phone}?text=${encodeURIComponent(message)}`;
 
     form.reset();
     minDate();
+    setClinic();
+    fillPatient();
     slotHidden.value = "";
     refreshSlots();
   });

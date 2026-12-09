@@ -12,21 +12,16 @@
       <header class="app-header">
         <a class="brand" href="login.html">Gandhi Clinic</a>
       </header>
-      <div class="login-wrap">
-        <div class="login-hero">
-          <img src="assets/skyline.svg" alt="" />
-          <p class="kicker">Since 1996 · Andheri West</p>
-          <h1>Sign in to book care with Dr. Hitesh and Dr. Mona Gandhi</h1>
-          <p>Use your mobile number and a password. This is free on Firebase Spark — no SMS charges.</p>
-        </div>
+      <div class="login-wrap one">
         <form class="panel login-card" id="auth-form">
+          <h1>Log in</h1>
+          <p class="slot-note">Mobile number and password. No OTP charge.</p>
           <div class="auth-tabs">
             <button type="button" class="chip on" id="mode-login">Log in</button>
             <button type="button" class="chip" id="mode-signup">Sign up</button>
           </div>
           <div id="setup-box" class="setup-box" hidden>
-            <strong>Enable Email/Password in Firebase</strong>
-            <p>Authentication → Sign-in method → <strong>Email/Password</strong> → Enable → Save. Authorized domains must include <code>vridhigandhi.github.io</code>.</p>
+            <p>Enable Email/Password in Firebase. Authorized domain: <code>vridhigandhi.github.io</code>.</p>
           </div>
           <div id="name-field" hidden>
             <label>Full name

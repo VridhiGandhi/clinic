@@ -462,16 +462,31 @@ textarea { min-height: 100px; resize: vertical; }
   margin-top: auto;
   background: #1c241f;
   color: #d7ddd8;
-  padding: 36px 6vw 20px;
+  padding: 18px 6vw 16px;
 }
 .site-footer a { color: #eef3ef; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  max-width: 1240px;
+  margin: 0 auto;
+  font-size: 0.9rem;
+}
+.footer-bar p { margin: 0; color: #c5cdc7; }
 .footer-grid {
   display: grid;
   grid-template-columns: 1.1fr 1.2fr 1.2fr 0.8fr;
   gap: 28px;
   max-width: 1240px;
   margin: 0 auto;
+}
+.doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
 }
 .site-footer h3 {
   font-family: Lora, Georgia, serif;
@@ -489,8 +504,8 @@ textarea { min-height: 100px; resize: vertical; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .footer-copy {
   max-width: 1240px;
-  margin: 28px auto 0;
-  padding-top: 16px;
+  margin: 14px auto 0;
+  padding-top: 12px;
   border-top: 1px solid #334039;
   font-size: 0.8rem;
   color: #9aa59d;
@@ -506,6 +521,11 @@ textarea { min-height: 100px; resize: vertical; }
   margin: 0 auto;
   align-items: start;
 }
+.login-wrap.one {
+  grid-template-columns: 1fr;
+  max-width: 440px;
+}
+.login-wrap.one h1 { margin-bottom: 4px; }
 .login-hero img {
   width: 100%;
   height: 180px;
