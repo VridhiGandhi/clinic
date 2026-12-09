@@ -67,9 +67,10 @@
     wrap.className = "account-chip";
     wrap.innerHTML =
       '<span class="account-name"></span>' +
+      '<a class="logout-btn" href="account.html">Password</a>' +
       '<button class="logout-btn" type="button">Log out</button>';
     wrap.querySelector(".account-name").textContent = name;
-    wrap.querySelector(".logout-btn").addEventListener("click", () => {
+    wrap.querySelector("button.logout-btn").addEventListener("click", () => {
       auth.signOut().then(() => {
         location.href = loginHref;
       });
