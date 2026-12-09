@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Book | Gandhi Clinic</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body data-page="appointment">
@@ -14,7 +11,7 @@
     <div class="app">
       <header class="app-header">
         <button class="menu-btn" type="button">☰</button>
-        <a class="brand" href="index.html"><span class="mark"></span>GANDHI</a>
+        <a class="brand" href="index.html">Gandhi Clinic</a>
         <nav class="links">
           <a href="index.html" data-page="home">Home</a>
           <a href="doctors.html" data-page="doctors">Doctors</a>
@@ -23,13 +20,14 @@
           <a href="contact.html" data-page="contact">Contact</a>
         </nav>
         <div class="header-end">
-          <a class="btn-pink" href="appointment.html">Book visit</a>
+          <a class="btn-pink" href="appointment.html">Book a visit</a>
         </div>
       </header>
       <div class="app-body split">
         <form class="panel form" id="booking-form">
-          <p class="kicker">Membership of the waiting list</p>
+          <p class="kicker">Appointments</p>
           <h1>Book a visit</h1>
+          <p class="slot-note">Choose a doctor and date first. A time that is already taken shows as Full and cannot be selected.</p>
           <div class="form-grid">
             <label>Full name<input name="name" required placeholder="Patient name" /></label>
             <label>Mobile<input name="phone" required type="tel" placeholder="10-digit number" /></label>
@@ -51,13 +49,11 @@
               </select>
             </label>
           </div>
-          <div class="form-grid">
-            <label>Date<input name="date" id="date" type="date" required /></label>
-            <label>Time slot
-              <select name="slot" id="slot" required>
-                <option value="">Select time</option>
-              </select>
-            </label>
+          <label>Date<input name="date" id="date" type="date" required /></label>
+          <div>
+            <label for="slot">Time</label>
+            <input type="hidden" name="slot" id="slot" />
+            <div class="slot-grid" id="slot-grid"></div>
           </div>
           <label>Reason<textarea name="reason" placeholder="Fever, lab test, skin & hair, home visit…"></textarea></label>
           <button class="btn-black" type="submit">Send request</button>
@@ -66,12 +62,15 @@
         <aside class="panel">
           <p class="kicker">Prefer a call?</p>
           <p><strong>Dr. Hitesh</strong><br /><a href="tel:+919869999178">98699 99178</a> · <a href="https://wa.me/919869999178">WhatsApp</a></p>
+          <p>Manmandir, Sitladevi Chawl, D.N. Nagar</p>
+          <p><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/azK8mMuyozDHp8Wc8">His map</a></p>
           <p><strong>Dr. Mona</strong><br /><a href="tel:+919867510576">98675 10576</a> · <a href="https://wa.me/919867510576">WhatsApp</a></p>
+          <p>Shop 4, Dhanashree Heights, Azad Nagar</p>
+          <p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dhanashree+Heights+Azad+Nagar+Andheri+West">Her map</a></p>
           <div class="hours-row"><span>Morning</span><span>10–1</span></div>
           <div class="hours-row"><span>Evening</span><span>6–9</span></div>
         </aside>
       </div>
-      <div class="foot"><span>Request is sent on WhatsApp and email. Slot is confirmed when the clinic replies.</span></div>
     </div>
   </div>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>

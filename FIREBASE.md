@@ -46,6 +46,13 @@ service cloud.firestore {
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
+    match /slotDays/{id} {
+      allow read, write: if request.auth != null;
+    }
+    match /appointments/{id} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
   }
 }
 ```
