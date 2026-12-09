@@ -73,15 +73,6 @@
     );
   }
 
-  async function isNewMobile(email) {
-    try {
-      const methods = await firebase.auth().fetchSignInMethodsForEmail(email);
-      return !methods || methods.length === 0;
-    } catch (err) {
-      return null;
-    }
-  }
-
   async function submit() {
     clearMsg();
     if (!window.firebaseReady()) {
@@ -123,32 +114,35 @@
     try {
       let cred;
       if (mode === "signup") {
-        cred = await firebase.auth().createUserWithEmailAndPassword(email, password);
-        if (nameInput.value.trim()) {
-          await cred.user.updateProfile({ displayName: nameInput.value.trim() });
+        try {
+          cred = await firebase.auth().createUserWithEmailAndPassword(email, password);
+          if (nameInput.value.trim()) {
+            await cred.user.updateProfile({ displayName: nameInput.value.trim() });
+          }
+        } catch (err) {
+          if (err.code === "auth/email-already-in-use") {
+            try {
+              cred = await firebase.auth().signInWithEmailAndPassword(email, password);
+            } catch (signErr) {
+              showMsg("This number already has an account. Tap Log in and use that password.", "err");
+              submitBtn.disabled = false;
+              return;
+            }
+          } else {
+            throw err;
+          }
         }
       } else {
-        const isNew = await isNewMobile(email);
-        if (isNew === true) {
-          showMsg("You are new. Please sign up.", "err");
-          submitBtn.disabled = false;
-          return;
-        }
         try {
           cred = await firebase.auth().signInWithEmailAndPassword(email, password);
         } catch (err) {
           if (err.code === "auth/user-not-found") {
-            showMsg("You are new. Please sign up.", "err");
+            showMsg("No account yet. Tap Sign up.", "err");
             submitBtn.disabled = false;
             return;
           }
           if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
-            const again = await isNewMobile(email);
-            if (again === true) {
-              showMsg("You are new. Please sign up.", "err");
-            } else {
-              showMsg("Wrong password. Try again.", "err");
-            }
+            showMsg("Wrong password, or tap Sign up if you have not created an account.", "err");
             submitBtn.disabled = false;
             return;
           }
@@ -172,9 +166,13 @@
 
   function readableError(err) {
     const code = err && err.code;
-    if (code === "auth/email-already-in-use") return "This mobile number already has an account. Log in instead.";
-    if (code === "auth/user-not-found") return "You are new. Please sign up.";
-    if (code === "auth/invalid-credential" || code === "auth/wrong-password") return "Wrong password. Try again.";
+    if (code === "auth/email-already-in-use") {
+      return "This number already has an account. Tap Log in and use that password.";
+    }
+    if (code === "auth/user-not-found") return "No account yet. Tap Sign up.";
+    if (code === "auth/invalid-credential" || code === "auth/wrong-password") {
+      return "Wrong password, or tap Sign up if you have not created an account.";
+    }
     if (code === "auth/weak-password") return "Password must be at least 6 characters.";
     if (code === "auth/too-many-requests") return "Too many attempts. Wait a few minutes.";
     if (code === "auth/operation-not-allowed") {
