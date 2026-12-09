@@ -3,8 +3,26 @@
   const homeHref = "index.html";
   const loginHref = "login.html";
 
+  function mountBoot() {
+    if (document.querySelector(".boot-screen")) return;
+    const el = document.createElement("div");
+    el.className = "boot-screen";
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    el.innerHTML =
+      '<div class="boot-card">' +
+      '<p class="boot-name">Gandhi Clinic</p>' +
+      '<p class="boot-sub">Andheri West</p>' +
+      '<div class="boot-spin" aria-hidden="true"></div>' +
+      '<p class="boot-msg">Loading…</p>' +
+      "</div>";
+    document.body.appendChild(el);
+  }
+  if (document.body) mountBoot();
+
   function hideApp() {
     document.documentElement.classList.add("auth-wait");
+    mountBoot();
   }
   function showApp() {
     document.documentElement.classList.remove("auth-wait");
