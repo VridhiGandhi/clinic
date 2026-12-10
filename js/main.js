@@ -96,7 +96,7 @@ function placeBookChrome() {
     }
   }
 
-  if (page !== "appointment" && !document.querySelector(".book-dock")) {
+  if (page !== "appointment" && page !== "admin" && !document.querySelector(".book-dock")) {
     const dock = document.createElement("a");
     dock.className = "book-dock";
     dock.href = "appointment.html";

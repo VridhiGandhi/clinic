@@ -43,15 +43,27 @@ For testing without SMS, Authentication → Sign-in method → Phone → **Phone
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isStaff() {
+      return request.auth != null && request.auth.token.email in [
+        '919869999178@clinic-product.firebaseapp.com',
+        '919867510576@clinic-product.firebaseapp.com',
+        '919082391198@clinic-product.firebaseapp.com'
+      ];
+    }
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null && (request.auth.uid == userId || isStaff());
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
     match /slotDays/{id} {
       allow read, write: if request.auth != null;
     }
     match /appointments/{id} {
       allow create: if request.auth != null;
-      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isStaff());
+    }
+    match /labTests/{id} {
+      allow read: if request.auth != null;
+      allow write: if isStaff();
     }
     match /reviews/{id} {
       allow read: if request.auth != null;
@@ -72,6 +84,20 @@ service cloud.firestore {
 ```
 
 Publish the rules.
+
+**Storage** (for lab test pictures): Build → Storage → Get started if needed. Rules:
+
+```
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /labTests/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
+```
 
 Each signed-in patient is stored as `users/{uid}` with `name`, `phone`, `createdAt`, `lastLoginAt`.
 

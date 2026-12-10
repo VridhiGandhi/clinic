@@ -93,6 +93,16 @@
         location.href = loginHref;
       });
     });
+    const staff = ["9869999178", "9867510576", "9082391198"];
+    const n = String(profile.phone || "").replace(/\D/g, "").slice(-10);
+    const mail = ((auth.currentUser && auth.currentUser.email) || "").split("@")[0].replace(/\D/g, "").slice(-10);
+    if (staff.includes(n) || staff.includes(mail)) {
+      const desk = document.createElement("a");
+      desk.className = "logout-btn";
+      desk.href = "admin.html";
+      desk.textContent = "Clinic desk";
+      wrap.insertBefore(desk, wrap.querySelector("button.logout-btn"));
+    }
     end.prepend(wrap);
   }
 })();
